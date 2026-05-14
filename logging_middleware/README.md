@@ -1,16 +1,22 @@
 # Logging Middleware Service
 
-This service acts as a centralized logging middleware sink for the backend ecosystem. 
+This service provides a reusable logging utility and demonstrates an Express.js backend structure with middleware, routes, controllers, and services.
 
-## Structure
-- `/routes` - API route definitions
-- `/controllers` - Request handlers bridging routes and services
-- `/services` - Core business logic for handling log events
-- `/middleware` - Express middlewares (error handling, request logging)
-- `/utils` - Reusable utilities (e.g. logger configuration)
+## Features
+- Modular Express.js architecture
+- Reusable logger utility supporting remote API logging
+- Request logging middleware
+- Global error handling middleware
+- Stack, level, and package validation for logs
 
-## Running Locally
+## Setup
+1. Run `npm install`
+2. Copy `.env.example` to `.env` (ensure `LOG_API_URL` is set)
+3. Run `npm run dev` to start the server
 
-1. Create a `.env` file based on `.env.example`.
-2. Run `npm install`
-3. Start the dev server: `npm run dev`
+## Usage
+- The application will automatically log incoming requests and any errors.
+- Trigger a sample log flow via:
+  `GET http://localhost:3000/api/sample?id=123`
+- Force an error to see the error handler logging:
+  `GET http://localhost:3000/api/sample` (omitting `id`)

@@ -1,18 +1,23 @@
-const logger = require('../utils/logger');
+const { logMessage } = require('../utils/logger');
 
-const errorHandler = (err, req, res, next) => {
-    logger.error(`Error processing request: ${err.message}`);
-    
-    const statusCode = err.statusCode || 500;
-    const message = err.isOperational ? err.message : 'Internal Server Error';
+/**
+ * Global error handling middleware
+ */
+function errorHandler(err, req, res, next) {
+  const status = err.status || 500;
+  const message = err.message || 'Internal Server Error';
 
-    res.status(statusCode).json({
-        success: false,
-        error: {
-            message,
-            ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
-        }
-    });
-};
+  logMessage('error', 'middleware', `Global Error Handler: ${message}`, {
+    method: req.method,
+    url: req.url,
+    status,
+    stackTrace: err.stack
+  });
+
+  res.status(status).json({
+    success: false,
+    error: message
+  });
+}
 
 module.exports = errorHandler;

@@ -1,16 +1,17 @@
-# Notification App Backend
+# Campus Notifications Service
 
-This service handles delivering notifications to users.
+This backend service implements priority inbox logic for campus notifications, sorting incoming notifications based on type (Placement > Result > Event) and recency.
 
-## Structure
-- `/routes` - API endpoint definitions
-- `/controllers` - Request handlers bridging routes and logic
-- `/services` - Business logic for sending and checking notifications
-- `/middleware` - Shared middlewares for error handling and logging
-- `/utils` - Utility methods
+## Setup
+1. Run `npm install`
+2. Copy `.env.example` to `.env` and fill in `API_TOKEN` if required.
+3. Run `npm run dev` to start.
 
-## Running Locally
+## API Endpoints
+### Get Priority Inbox
+`GET /api/notifications/priority`
 
-1. Create a `.env` file based on `.env.example`.
-2. Run `npm install`
-3. Start the dev server: `npm run dev`
+Returns the top 10 unread notifications based on priority rules.
+
+## Documentation
+See `notification_system_design.md` for complete system design addressing the assessment requirements.

@@ -1,7 +1,7 @@
 {
-  "name": "vehicle-maintenance-scheduler",
+  "name": "vehicle-maintence-scheduler",
   "version": "1.0.0",
-  "description": "Vehicle maintenance scheduler service",
+  "description": "Vehicle Maintenance Scheduler Service",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -1,23 +1,18 @@
-const logger = require('../utils/logger');
+const apiClient = require('../utils/apiClient');
+const { sortAndGetTop10 } = require('../utils/priorityLogic');
 
-const dispatchNotification = async (notificationData) => {
-    logger.info(`Dispatching notification to: ${notificationData.recipient}`);
-    // Simulated delivery process
-    return { 
-        id: Math.floor(Math.random() * 100000).toString(), 
-        status: 'dispatched', 
-        timestamp: new Date().toISOString() 
-    };
-};
-
-const checkStatus = async (id) => {
-    // Simulated database query
-    logger.info(`Checking status for notification ID: ${id}`);
-    if (id === '0') return null; // Simulate not found
-    return { id, status: 'delivered', deliveredAt: new Date().toISOString() };
-};
+async function getPriorityInbox() {
+  const rawData = await apiClient.fetchNotifications();
+  
+  // Normalize the API response
+  const notifications = Array.isArray(rawData) ? rawData 
+                      : (rawData.data || rawData.notifications || Object.values(rawData)[0] || []);
+                      
+  const top10 = sortAndGetTop10(notifications);
+  
+  return top10;
+}
 
 module.exports = {
-    dispatchNotification,
-    checkStatus
+  getPriorityInbox
 };

@@ -1,36 +1,34 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-const { appConfig } = require('./config/appConfig');
+
 const requestLogger = require('./middleware/requestLogger');
 const errorHandler = require('./middleware/errorHandler');
-const logRoutes = require('./routes/logRoutes');
-const logger = require('./utils/logger');
-
-// Load environment variables
-dotenv.config();
+const sampleRoute = require('./routes/sampleRoute');
+const { logMessage } = require('./utils/logger');
 
 const app = express();
 
-// Middleware
+// Global Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+
+// Request Logging Middleware
 app.use(requestLogger);
 
-// Routes
-app.use('/api/v1/logs', logRoutes);
+// Setup Routes
+app.use('/api', sampleRoute);
 
-// Health check endpoint
-app.get('/health', (req, res) => {
-    res.status(200).json({ status: 'UP', service: 'logging_middleware' });
+app.get('/', (req, res) => {
+  res.json({ message: 'Logging Middleware service is running' });
 });
 
-// Centralized error handling
+// Global Error Handling Middleware (must be after routes)
 app.use(errorHandler);
 
-const PORT = appConfig.port || 3001;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    logger.info(`Logging Middleware service is running on port ${PORT}`);
+  logMessage('info', 'config', `Server started successfully on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });

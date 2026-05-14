@@ -1,20 +1,22 @@
-const logger = require('../utils/logger');
+const axios = require('axios');
 
-// Placeholder for an actual database operation
-const processAndStoreLog = async (logData) => {
-    logger.info(`Processing log entry: ${JSON.stringify(logData)}`);
-    // Simulated database write
-    return { id: Date.now(), ...logData, timestamp: new Date().toISOString() };
-};
+const LOG_API_URL = process.env.LOG_API_URL || 'http://4.224.186.213/evaluation-service/logs';
 
-const retrieveRecentLogs = async () => {
-    // Simulated database fetch
-    return [
-        { id: 1, message: "System startup", timestamp: new Date().toISOString() }
-    ];
-};
+/**
+ * Pushes log data to the external logging API
+ */
+async function sendLogToAPI(logPayload) {
+  try {
+    const response = await axios.post(LOG_API_URL, logPayload);
+    return response.data;
+  } catch (error) {
+    // Graceful failure handling: do not crash the app if the log API is down
+    console.error(`[LogService API Error] Failed to send log: ${error.message}`);
+    // Returning null or undefined so the caller knows it failed gracefully
+    return null;
+  }
+}
 
 module.exports = {
-    processAndStoreLog,
-    retrieveRecentLogs
+  sendLogToAPI
 };

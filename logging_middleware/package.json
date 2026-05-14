@@ -1,7 +1,7 @@
 {
-  "name": "logging-middleware-service",
+  "name": "logging-middleware",
   "version": "1.0.0",
-  "description": "Centralized logging middleware service",
+  "description": "Logging Middleware Service",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

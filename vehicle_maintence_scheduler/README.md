@@ -1,16 +1,15 @@
-# Vehicle Maintenance Scheduler
+# Vehicle Maintenance Scheduler Service
 
-This service manages the scheduling and tracking of vehicle maintenance tasks.
+This backend service fetches depot and vehicle maintenance data from an external API, then uses the 0/1 Knapsack optimization algorithm to determine the best combination of maintenance tasks that maximizes total impact without exceeding each depot's available mechanic hours.
 
-## Structure
-- `/routes` - API endpoint definitions
-- `/controllers` - Request lifecycle and responses
-- `/services` - Business logic for scheduling
-- `/middleware` - Cross-cutting concerns like logging and error handling
-- `/utils` - Common utility functions
+## Setup
+1. Run `npm install`
+2. Copy `.env.example` to `.env` and provide your `API_TOKEN` if required.
+3. Run `npm run dev` to start the development server.
 
-## Running Locally
+## API Endpoints
 
-1. Create a `.env` file based on `.env.example`.
-2. Run `npm install`
-3. Start the dev server: `npm run dev`
+### Generate Schedule
+`GET /api/schedule`
+
+Returns the optimal maintenance schedule for all depots, adhering to the knapsack constraint.
